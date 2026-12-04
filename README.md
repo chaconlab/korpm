@@ -24,7 +24,49 @@ The mutation columns stand for: the 1st letter is the wild-type amino acid, 2nd 
 
 ## Source Code
 
-The complete source C++ code of KORPM  is under [sbg](sbg) directory. Just execute compile_korpm.sh script.
+The complete source C++ code of KORPM is under [sbg](sbg) directory. The build uses CMake
+(the old Eclipse CDT `Release_*` makefiles are gone):
+
+```sh
+cmake -S . -B build            # configure (Release, GCC by default)
+cmake --build build -j         # compile
+```
+
+or simply run the wrapper, which does exactly the two commands above:
+
+```sh
+sbg/compile_korpm.sh
+```
+
+The executables are written to `sbg/bin` with the traditional names: `korpm_gcc`,
+`pdbtool_gcc`, `rmsd_gcc` (GCC). Options (pass to `cmake` or to `compile_korpm.sh`):
+
+| Option | Default | Effect |
+|---|---|---|
+| `KORPM_INTEL=ON` | OFF | use Intel oneAPI `icpx` with `-qmkl`; binaries are named `korpm`, `pdb`, `rmsd` |
+| `KORPM_BUILD_TOOLS=OFF` | ON | skip the `pdbtool`/`rmsd` utilities |
+| `KORPM_BUILD_OPT=ON` | OFF | also build `korpm_opt` (requires the NLopt library) |
+| `KORPM_BIN_DIR=<dir>` | `sbg/bin` | where the executables are written; point it at a scratch dir to keep the tracked `sbg/bin` untouched (`KORPM_BIN_DIR=<dir> sbg/compile_korpm.sh` works too) |
+| `KORPM_USE_ENV_FLAGS=ON` | OFF | honour `CXXFLAGS`/`LDFLAGS` from the environment (e.g. conda); off by default so builds are reproducible |
+
+Dependencies: a C++ compiler, CMake >= 3.16 and GNU make only (no LAPACK/MKL needed
+for the GCC build). There is no MPI variant of KORPM.
+
+### Migration notes (Eclipse -> CMake)
+
+- A default build writes into the **tracked** `sbg/bin` directory: it overwrites the
+  tracked `sbg/bin/korpm_gcc` and adds untracked `pdbtool_gcc`/`rmsd_gcc`. Use
+  `-DKORPM_BIN_DIR=<dir>` (or `KORPM_BIN_DIR=<dir> sbg/compile_korpm.sh`) to keep the
+  working tree clean.
+- Removing the Eclipse artifacts also removed one tracked prebuilt binary:
+  `sbg/src/pdb/Release_gcc/pdbtool_gcc` (2,983,176-byte ELF, the only committed
+  pdbtool build). Rebuild it with CMake if you need it.
+- These data files are git-LFS pointers, not real data (fetch with `git lfs pull`
+  before scoring): `pot/korp6Dv1.bin` (needed by `--score_file`), `pot/dunbrack.bin`
+  and `sbg/src/libenergy/dunbrack.bin` (needed by `--rama_file`). Until they are
+  fetched, `korpm` cannot produce scores.
+- Pre-existing quirk (unchanged from the old build): `rmsd -o <name>` with a name
+  that has no file extension segfaults; use e.g. `-o out.pdb`.
 
 ## ΔΔG Curated Databases
 

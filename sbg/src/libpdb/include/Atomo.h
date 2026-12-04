@@ -85,7 +85,7 @@ extern int num_atom_type;
   Tname name;
   /// Symbol
   Symbol symbol;
-  char sym[2];
+  char sym[3]; // 3 bytes: 2-character symbols ("CA", "FE") plus the terminating NUL
   /// Group
   int group;
   /// Period

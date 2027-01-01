@@ -75,13 +75,6 @@ cmake -S . -B build -DKORPM_BUILD_OPT=ON
 cmake --build build -j                        # adds sbg/bin/korpm_opt_gcc
 ```
 
-`sbg/compile_korpm.sh` runs the same configure and build, forwards any argument to `cmake`, and
-reads `KORPM_BUILD_DIR` and `KORPM_BIN_DIR` from the environment:
-
-```bash
-KORPM_BIN_DIR=/tmp/korpm-bin sbg/compile_korpm.sh -DKORPM_BUILD_OPT=ON
-```
-
 ## Tests
 
 There is no `ctest` wiring; the golden harness is run directly:
@@ -132,7 +125,7 @@ were left in place.
 
 - A default build writes into the **tracked** `sbg/bin` directory: it overwrites the
   tracked `sbg/bin/korpm_gcc` and adds untracked `pdbtool_gcc`/`rmsd_gcc`. Use
-  `-DKORPM_BIN_DIR=<dir>` (or `KORPM_BIN_DIR=<dir> sbg/compile_korpm.sh`) to keep the
+  `-DKORPM_BIN_DIR=<dir>` to keep the
   working tree clean.
 - Removing the Eclipse artifacts also removed one tracked prebuilt binary:
   `sbg/src/pdb/Release_gcc/pdbtool_gcc` (2,983,176-byte ELF, the only committed

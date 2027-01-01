@@ -74,8 +74,8 @@ appended: `-DNDEBUG` would silently disable `assert()`. Static libraries go to `
 naming is preserved: `_gcc` suffix with GCC, no suffix with icpx. There are no `install()` rules,
 because the old build had no install step.
 
-`sbg/compile_korpm.sh` is a wrapper around the same two commands. It forwards extra arguments to
-`cmake` and reads `KORPM_BUILD_DIR` and `KORPM_BIN_DIR` from the environment.
+`sbg/compile_korpm.sh` was kept for a while as a wrapper around the same two commands; it was
+deleted on 2027-01-02, and CMake is the only build.
 
 ## Code changes
 

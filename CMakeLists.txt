@@ -6,7 +6,6 @@ cmake_minimum_required(VERSION 3.16)
 #
 #   cmake -S . -B build                          && cmake --build build -j
 #   cmake -S . -B build-intel -DKORPM_INTEL=ON   && cmake --build build-intel -j
-# (sbg/compile_korpm.sh is a thin wrapper around these commands.)
 #
 # The options handled here must precede project() (they influence compiler
 # detection and the flags it inherits from the environment):

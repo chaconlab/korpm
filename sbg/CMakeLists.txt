@@ -192,7 +192,7 @@ endif()
 
 # ---------------------------------------------------------------------------
 # korpm_opt (optional). Only an Intel Eclipse configuration existed for it
-# (-g -O3, -I src, -lnlopt) and compile_korpm.sh never built it, so it is off
+# (-g -O3, -I src, -lnlopt) and the old compile_korpm.sh never built it, so it is off
 # by default; the GCC flags below are therefore new, not taken from the old
 # build. It is self-contained apart from NLopt.
 # ---------------------------------------------------------------------------

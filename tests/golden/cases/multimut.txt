@@ -1,0 +1,9 @@
+# Multi-mutation input for the comma-separated mutation parser of korpm.cpp
+# (list_mutstr).  Both mutations are real Ssym entries for 1BNI:
+#   Ssym.txt:9   1BNI IA76A   -1.700   4   0.00
+#   Ssym.txt:15  1BNI SA91A   -1.800   4   1.30
+# No file in the repository ships a comma-separated line, so the two real
+# single mutations are combined here; the second row is the single-mutation
+# control for the same structure.
+1BNI IA76A,SA91A
+1BNI IA76A

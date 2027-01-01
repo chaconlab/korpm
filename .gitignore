@@ -1,0 +1,7 @@
+*.o
+*.d
+*.a
+build/
+build-*/
+# build output; the older Eclipse build kept this binary inside a Release_* dir
+sbg/bin/pdbtool_gcc

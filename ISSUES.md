@@ -4,7 +4,7 @@ Findings from a static survey on 2026-12-14. **Nothing in this file was confirme
 execution** — no build was run and no binary was invoked while producing it. Every item
 is read out of the source; severity is what the code implies, not what was observed.
 
-Branch at time of survey: `merge-korp`, `485772b`.
+Branch at time of survey: `merge-korp`, as of 2026-12-11.
 
 ---
 

@@ -17,23 +17,23 @@ imports the other.
 
 | | |
 |---|---|
-| Original state | `c9a50da` (2024-07-05, "version 1.19", the last commit before the refactor; the repository opens with `131fa88`, 2021-10-13) |
+| Original state | the "version 1.19" commit (2024-07-05), the last commit before the refactor; the repository opens on 2021-10-13 |
 | Build before | Eclipse CDT managed-build makefiles per module: `sbg/src/<module>/Release_gcc/` and `Release_intel/` (`makefile`, `subdir.mk`, `objects.mk`, `sources.mk`), plus `Release2_*` for `libpdb` |
-| Version now | `main` `d76d19a` |
+| Version now | `main`. On 2027-01-01 the history was squashed into a single commit, so the commits this record describes are no longer in git; they are identified below by date and content. |
 | chaconlib pin | `b50a8ba` (`KORPM_CHACONLIB_TAG` in `sbg/CMakeLists.txt`, full hash `b50a8bac5407b0b7f906e366947ad6c8595aa363`) |
 
 ## What moved out
 
 | What | Where | Why |
 |---|---|---|
-| `sbg/src/libpdb`, `sbg/src/libtools`, `sbg/src/libenergy` | chaconlib `src/libpdb`, `src/libtools`, `src/libenergy` | Shared with the other chaconlab programs; built here with korpm's historical flags (`f8896f8`) |
-| `sbg/src/tclap/` (vendored TCLAP) | deleted; the parser comes from chaconlib's `chacon::cli`, which downloads upstream TCLAP | One parser for every chaconlab program (`cf666ed`) |
-| `sbg/includes/opt/nlopt.h`, `sbg/includes/opt/nlopt.hpp` | deleted; `korpm_opt` links the system NLopt found by CMake | Vendored copy of a system library (`cf666ed`) |
-| `korpe` (`sbg/src/korpe/`), its binaries `sbg/bin/korpe{,_gcc}`, `rcd6/`, `sbg/README_korp.txt`, `sbg/compile_korp.sh` | Korp | Owner decision of 2026-12-22: korpm and Korp are siblings on chaconlib (`b7a8b28`, `aab67fb`) |
-| `sbg/src/pdb/pdb.cpp` | chaconlib `apps/pdb` | Several repositories build the same `pdb` utility (`b7a8b28`) |
-| `sbg/src/rmsd/rmsd.cpp` | chaconlib `apps/rmsd` | Same reason (`ae5b4a0`) |
-| `sbg/src/korpm/time.h` | chaconlib | The timer was duplicated across repositories (`b7a8b28`) |
-| Eclipse project files: `.cproject`, `.project`, `.settings/`, every `Release_*` makefile and `.mk`, the Eclipse `.gitignore` placeholders | deleted | Replaced by CMake (`d8c1ad7`, `4061f86`) |
+| `sbg/src/libpdb`, `sbg/src/libtools`, `sbg/src/libenergy` | chaconlib `src/libpdb`, `src/libtools`, `src/libenergy` | Shared with the other chaconlab programs; built here with korpm's historical flags (since 2026-12-21) |
+| `sbg/src/tclap/` (vendored TCLAP) | deleted; the parser comes from chaconlib's `chacon::cli`, which downloads upstream TCLAP | One parser for every chaconlab program (2026-12-29) |
+| `sbg/includes/opt/nlopt.h`, `sbg/includes/opt/nlopt.hpp` | deleted; `korpm_opt` links the system NLopt found by CMake | Vendored copy of a system library (2026-12-29) |
+| `korpe` (`sbg/src/korpe/`), its binaries `sbg/bin/korpe{,_gcc}`, `rcd6/`, `sbg/README_korp.txt`, `sbg/compile_korp.sh` | Korp | Owner decision of 2026-12-22: korpm and Korp are siblings on chaconlib |
+| `sbg/src/pdb/pdb.cpp` | chaconlib `apps/pdb` | Several repositories build the same `pdb` utility (2026-12-22) |
+| `sbg/src/rmsd/rmsd.cpp` | chaconlib `apps/rmsd` | Same reason (2026-12-22) |
+| `sbg/src/korpm/time.h` | chaconlib | The timer was duplicated across repositories (2026-12-22) |
+| Eclipse project files: `.cproject`, `.project`, `.settings/`, every `Release_*` makefile and `.mk`, the Eclipse `.gitignore` placeholders | deleted | Replaced by CMake (2026-12-04) |
 
 `libpdb`'s `Release_*` configuration (`-DVOLUME_INCLUDED`) was never migrated: it needs
 `libvolume`, which is not in this repository, so the old makefile could not build it either and
@@ -82,15 +82,15 @@ because the old build had no install step.
 Only what korpm's own history shows. The shared libraries' code changes are recorded in
 chaconlib.
 
-| Kind | Commits | Detail |
+| Kind | Date | Detail |
 |---|---|---|
-| Commented-out code removed | `85d072f` | 155 lines out of `sbg/src/korpm/korpm.cpp`, 407 out of `sbg/src/korpm_opt/korpm_opt.cpp` |
-| Unused variables removed | `ccc36d9` | `korpm.cpp` |
-| Wording renamed | `8a8870f` | Debug output file names and the comments around them in `korpm.cpp` |
-| Test data relabelled | `fac36e5` | The Rosetta score-table label `kk.pdb` became `pose.pdb` in 66 PDB files under `removed/O/` |
-| Command-line parser | `cf666ed` | `#include <cli/CmdLine.h>` and link `chacon::cli`; the vendored NLopt headers went in the same commit |
-| Shared code compiled from chaconlib | `f8896f8`, `b7a8b28`, `ae5b4a0` | Libraries, `pdb`, `rmsd` and the timer |
-| Long functions split | `59741ea`, `56a2ea8`, `bad734f`, `6edd1d8` | Done to `korpe` while it still lived here; the helpers moved to Korp with the program |
+| Commented-out code removed | 2026-12-29 | 155 lines out of `sbg/src/korpm/korpm.cpp`, 407 out of `sbg/src/korpm_opt/korpm_opt.cpp` |
+| Unused variables removed | 2026-12-29 | `korpm.cpp` |
+| Wording renamed | 2026-12-28 | Debug output file names and the comments around them in `korpm.cpp` |
+| Test data relabelled | 2026-12-28 | The Rosetta score-table label `kk.pdb` became `pose.pdb` in 66 PDB files under `removed/O/` |
+| Command-line parser | 2026-12-29 | `#include <cli/CmdLine.h>` and link `chacon::cli`; the vendored NLopt headers went in the same commit |
+| Shared code compiled from chaconlib | 2026-12-21 and 2026-12-22 | Libraries, `pdb`, `rmsd` and the timer |
+| Long functions split | 2026-12-14 and 2026-12-15 | Done to `korpe` while it still lived here; the helpers moved to Korp with the program |
 
 No float/double twin pair was merged into a template in korpm's own sources, and no duplicated
 helper in `korpm.cpp` was replaced by a shared header beyond the parser and the timer above.
@@ -100,20 +100,20 @@ helper in `korpm.cpp` was replaced by a shared header beyond the parser and the 
 Every change below can alter an output. They are the crash and uninitialised-memory fixes the
 owner accepted; nothing else was allowed to move a number.
 
-| Commit | Change | New reference |
+| Date | Change | New reference |
 |---|---|---|
-| `fdc66eb` | One-byte overflow when storing 5-character atom names (`libpdb/include/ResIni.h`) | Shipped binaries rebuilt in `3d8377a`; the file now lives in chaconlib |
-| `dbec848` | One-byte overflow writing two-character element symbols (`libpdb/include/Atomo.h`) | Shipped binaries rebuilt in `7beeaa8`; now in chaconlib |
-| `e8db70f` | `-r 56` with default weights read `W6D[20]`, one past the 20-entry `W6DR` array (stack overflow). It now uses the Ramachandran weight `WramaR[20]`, and `-r 6`/`-r 56` reject a custom `--weights` list shorter than 21 instead of reading past the end | Golden case `rama6_crash` (exit 139) replaced by `rama6_noweights` (clean error, exit 1) and a new `rama6_weights` case, in `d392eb5` |
-| `7ced343` | Without `--weights`, the Ramachandran coefficient is taken from the RAMA-only default set `WramaR[20]` | Same reference (`d392eb5`) |
-| `7040f09` | `-r 40` indexes the weights up to `W[39]` but accepted a 20-value list and printed garbage. It now exits with an error below 40 values | Default weights (40 values) unchanged, no golden case affected |
-| `9096c19` | The per-mutation arrays were sized `nmut` but filled and read for `i <= nmut`, so every single-mutation run wrote one element past the end. They are now sized `nmut + 1` | No golden case covers it; the only reference rewrite of the period, `d392eb5`, leaves every hash but the two Ramachandran cases alone |
-| `df335e9` | Intel flavor passes `-fp-model=precise` | Intel binaries rebuilt in `c8ba9f5`; `tests/golden/check.sh -b sbg/bin/korpm` passes with the g++ hashes |
-| `fac36e5` | Bytes of 66 tracked PDB files under `removed/O/` changed (the score-table label) | No golden case reads those files |
+| 2026-12-04 | One-byte overflow when storing 5-character atom names (`libpdb/include/ResIni.h`) | Shipped binaries rebuilt the same day; the file now lives in chaconlib |
+| 2026-12-04 | One-byte overflow writing two-character element symbols (`libpdb/include/Atomo.h`) | Shipped binaries rebuilt the same day; now in chaconlib |
+| 2026-12-30 | `-r 56` with default weights read `W6D[20]`, one past the 20-entry `W6DR` array (stack overflow). It now uses the Ramachandran weight `WramaR[20]`, and `-r 6`/`-r 56` reject a custom `--weights` list shorter than 21 instead of reading past the end | Golden case `rama6_crash` (exit 139) replaced by `rama6_noweights` (clean error, exit 1) and a new `rama6_weights` case, in the chaconlib review-fix pin update of 2026-12-30 |
+| 2026-12-30 | Without `--weights`, the Ramachandran coefficient is taken from the RAMA-only default set `WramaR[20]` | Same reference |
+| 2026-12-30 | `-r 40` indexes the weights up to `W[39]` but accepted a 20-value list and printed garbage. It now exits with an error below 40 values | Default weights (40 values) unchanged, no golden case affected |
+| 2026-12-30 | The per-mutation arrays were sized `nmut` but filled and read for `i <= nmut`, so every single-mutation run wrote one element past the end. They are now sized `nmut + 1` | No golden case covers it; the only reference rewrite of the period (2026-12-30) leaves every hash but the two Ramachandran cases alone |
+| 2026-12-30 | Intel flavor passes `-fp-model=precise` | Intel binaries rebuilt the same day; `tests/golden/check.sh -b sbg/bin/korpm` passes with the g++ hashes |
+| 2026-12-28 | Bytes of 66 tracked PDB files under `removed/O/` changed (the score-table label) | No golden case reads those files |
 
 The shipped binaries under `sbg/bin/` were rebuilt from the corrected sources several times over
-the period (`3d8377a`, `7beeaa8`, `6d2498d`, `26d4c39`, `779c8d1`, `8575efb`, `c8ba9f5`,
-`f5484a3`, `d76d19a`). The last rebuild is against chaconlib `b50a8ba`.
+the period: twice on 2026-12-04, three times on 2026-12-23 and four times on 2026-12-30. The last
+rebuild is against the chaconlib code of `b50a8ba`.
 
 ## Bugs left in place
 
@@ -131,7 +131,7 @@ predates the refactor and was left as it is.
 ## How the refactor was verified
 
 See `VERIFICATION.md` and `tests/golden/README.md`; they hold the detail. In short: the source of
-the baseline `c9a50da` does not build alone (it lacks `libvolume`), so the original is the binary
+the "version 1.19" baseline does not build alone (it lacks `libvolume`), so the original is the binary
 the authors shipped in `main`, `sbg/bin/korpm_gcc`. `tests/golden/check.sh` was run with `-b` for
 each binary over 13 cases covering the README usage command, the unweighted and single-chain
 branches, custom weights, `--binding`, multi-mutation lists, the four `--dexp` column layouts,
@@ -152,7 +152,7 @@ cases. The harness is byte-level: only filesystem paths are normalised, never a 
 ## Fresh clone check (2026-12-30)
 
 Checked on a machine that had never held this code: a login node of the Ladon cluster,
-AlmaLinux 9.9, CMake 3.31.8, g++ 11.5.0. Cloned from the public remote at `d76d19a`, then the
+AlmaLinux 9.9, CMake 3.31.8, g++ 11.5.0. Cloned from the public remote after the last binary rebuild of 2026-12-30, then the
 quick start as this README writes it, and then the quick-start example with the binary that build
 produced. Configure was given `-DCMAKE_PREFIX_PATH=<prefix>` because the node ships no development
 packages for FFTW3, LAPACK/BLAS, ARPACK or NLopt; that prefix came from conda-forge, and running

@@ -5,7 +5,7 @@
 #include <libpdb/include/Macromolecule.h>
 
 #include "libtools/include/real_timer.h" // Santy's timer (parallelization independent)
-#include <tclap/CmdLine.h>
+#include <cli/CmdLine.h> // chacon::CmdLine, on top of TCLAP
 using namespace TCLAP;
 
 
@@ -73,7 +73,7 @@ int main(int argc, char *argv[])
 
 	// COMMAND-LINE PARSER:
 	using namespace TCLAP;
-	CmdLine cmd(argv[0],' ', VERSION );
+	chacon::CmdLine cmd("korpm", "KORPM: stability change of point mutations with the KORP potential", VERSION);
 	try {
 
 		UnlabeledValueArg<std::string> Input("list","List of PDB/MUT. Format \"160L A A  1 -0.200  AA120M\" ",true, "default","mutations");

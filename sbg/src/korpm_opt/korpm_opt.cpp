@@ -1318,7 +1318,7 @@ int main( int argc, char * argv[] )
 
 	// COMMAND-LINE PARSER:
 	using namespace TCLAP;
-	chacon::CmdLine cmd(argv[0],"   ", VERSION );
+	chacon::CmdLine cmd("korpm_opt", "KORPM weight optimization", VERSION );
 	try {
 
 		UnlabeledValueArg<std::string> Input("list","List of PDB/MUT\n format \"1BNI IA88V -0.931\" ", true, "default","mutations");

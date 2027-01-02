@@ -49,7 +49,7 @@ the real 331.8 MB file `korpm` cannot produce scores.
 | `KORPM_BUILD_TOOLS` | `ON` | Also build `pdbtool` and `rmsd`, from chaconlib's `apps/` |
 | `KORPM_BUILD_OPT` | `OFF` | Also build `korpm_opt`, which needs NLopt |
 | `KORPM_BIN_DIR` | `sbg/bin` | Where the executables are written. The default is the tracked directory, so point it at a scratch dir to keep the shipped binaries untouched |
-| `KORPM_CHACONLIB_TAG` | `d5fb9f939ea4980ff6b8342b172fbb4d94b80144` | chaconlib commit or tag to build against |
+| `KORPM_CHACONLIB_TAG` | `92bef4910e1011fd5d301b812b451e499bd59781` | chaconlib commit or tag to build against |
 | `CMAKE_BUILD_TYPE` | `Release` | CMake's own Release flags are cleared, because `-DNDEBUG` would disable `assert()`; every flag comes from the per-target lists in `sbg/CMakeLists.txt` |
 
 There is no `KORPM_MPI`: the Eclipse project had no MPI configuration and the code contains no MPI.

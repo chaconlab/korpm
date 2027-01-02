@@ -53,7 +53,6 @@ int main(int argc, char *argv[])
 	ramafile = (char *) malloc( sizeof(char) * FILENAME );
 	output = (char *) malloc( sizeof(char) * FILENAME );
 	weightstr = (char *) malloc( sizeof(char) * FILENAME );
-	mainpdb = (char *) malloc( sizeof(char) * FILENAME );
 
 	double *W6D = NULL; // Weights array for KORP maps
 	int nweights = 0; // Number of weights given by the user
@@ -254,6 +253,7 @@ int main(int argc, char *argv[])
 			sscanf( weightstr + iw[i], "%f", &myw );
 			W6D[i] = myw;
 		}
+		free(iw);
 
 		fprintf(MYOUT, "Loaded %d weights: ", nw);
 		for(int i = 0; i < nw; i++)
@@ -318,7 +318,7 @@ int main(int argc, char *argv[])
 	// Dunbrack stuff
 	int size = 72; // Number of bins per dimension of the 2D PDF
 	float step = 5; // Angular increment [deg] (may depend on Dunbrack's data set)
-	float *****pdfs; // Dunbrack's PDFs
+	float *****pdfs = NULL; // Dunbrack's PDFs
 	float *****allmaps = NULL; // Complete Ramachandran potential (20x20x20 = 8000 72x72 maps)
 	float dihedrals[15];
 	float ***ramaps = NULL; // Rama maps for Wild-type protein
@@ -368,7 +368,7 @@ int main(int argc, char *argv[])
 	Macromolecule *molr;
 
 	mol = new Macromolecule();
-	molr = new Macromolecule();
+	molr = NULL; // selected from mol for every case (select_cpy() returns a new one)
 
 
 	while( fgets(myline,1024,f) )
@@ -534,11 +534,8 @@ int main(int argc, char *argv[])
 					mut2= new Conditions();
 					mut2->add(mut);
 
-					Macromolecule *mutmol2;
-
-					mutmol2 = new Macromolecule();
-
-					mutmol2 = mol->select_cpy(mut2);
+					Macromolecule *mutmol2 = mol->select_cpy(mut2); // (an empty Macromolecule was allocated here first and lost)
+					delete mut2; // deletes mut too
 
 					delete  iter_seq;
 
@@ -602,6 +599,7 @@ int main(int argc, char *argv[])
 		ncac2->add(ncac);
 
 		molr = mol->select_cpy(ncac2);
+		delete ncac2; // deletes ncac too
 
 		// Formatting main PDB
 
@@ -645,6 +643,7 @@ int main(int argc, char *argv[])
 		mutzone2->add(mutzone);
 
 		Macromolecule *mutmol = molr->select_cpy(mutzone2);
+		delete mutzone2; // deletes mutzone too
 
 
 
@@ -753,9 +752,7 @@ int main(int argc, char *argv[])
 				rmse = powf( deltaE - delta, 2 );
 				break;
 
-			case 1: // DEVELOPMENT SAVING PARTIAL AA CONTIBUTIONS
-				fwt = (float *) malloc( sizeof(float) * 400 );
-				fmut = (float *) malloc( sizeof(float) * 400 );
+			case 1: // DEVELOPMENT SAVING PARTIAL AA CONTIBUTIONS (fwt and fmut are the 400-float arrays allocated before the loop)
 				Pwt = -korp3DM(contactsM, ncontM, map, posInChain[0], chn[0], aa1I[0], &(fwt));
 				Pmut = -korp3DM(contactsM, ncontM, map, posInChain[0], chn[0], aa2I[0], &(fmut));
 				delta = Pmut - Pwt;
@@ -1048,8 +1045,16 @@ int main(int argc, char *argv[])
 		free(frames);
 		free(contactsM);
 		free(iseq);
+		free(seq);
 		free(resnums);
 		free(reschainids);
+		free(ichain);
+		free(aa1);
+		free(aa2);
+		free(chn);
+		free(aa1I);
+		free(aa2I);
+		free(posInChain);
 		delete molr;
 
 
@@ -1062,8 +1067,25 @@ int main(int argc, char *argv[])
 
 
 	free(ramaps);
+	free(ramaps2);
+	free_allrama(allmaps, rama_model, size);
+	free_dunbrack(pdfs, size);
+	freeKORP(map);
+	if(custom_weights) // otherwise W6D pointed at a default table on the stack
+		free(W6D);
+	delete mol;
+	free(maindir);
+	free(mainpdb);
+	free(pre_pdbid);
+	free(pdbid);
+	free(input);
+	free(mapfile);
+	free(ramafile);
+	free(output);
+	free(weightstr);
 
 	fclose(f);
 	fclose(fout);
+	return 0;
 }
 // END

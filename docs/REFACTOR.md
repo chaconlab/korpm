@@ -20,7 +20,7 @@ imports the other.
 | Original state | the "version 1.19" commit (2024-07-05), the last commit before the refactor; the repository opens on 2021-10-13 |
 | Build before | Eclipse CDT managed-build makefiles per module: `sbg/src/<module>/Release_gcc/` and `Release_intel/` (`makefile`, `subdir.mk`, `objects.mk`, `sources.mk`), plus `Release2_*` for `libpdb` |
 | Version now | `main`. On 2027-01-01 the history was squashed into a single commit, so the commits this record describes are no longer in git; they are identified below by date and content. |
-| chaconlib pin | `d5fb9f9` (`KORPM_CHACONLIB_TAG` in `sbg/CMakeLists.txt`, full hash `d5fb9f939ea4980ff6b8342b172fbb4d94b80144`) |
+| chaconlib pin | `92bef49` (`KORPM_CHACONLIB_TAG` in `sbg/CMakeLists.txt`, full hash `92bef4910e1011fd5d301b812b451e499bd59781`) |
 
 ## What moved out
 

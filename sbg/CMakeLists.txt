@@ -39,7 +39,7 @@ set(KORPM_SRC "${CMAKE_CURRENT_SOURCE_DIR}/src")
 # per-target flags below, so the objects are the same as when the sources sat
 # in src/. Local checkout instead of the download:
 #   cmake -S . -B build -DFETCHCONTENT_SOURCE_DIR_CHACONLIB=/path/to/chaconlib
-set(KORPM_CHACONLIB_TAG "f0ca4f48456fa5dd70e0063cfdec252a360e9bc3" CACHE STRING "chaconlib commit or tag to build against")
+set(KORPM_CHACONLIB_TAG "539136d488f83b783d9142ee6c26ee6bcec636a8" CACHE STRING "chaconlib commit or tag to build against")
 include(FetchContent)
 FetchContent_Declare(chaconlib
   GIT_REPOSITORY https://github.com/chaconlab/chaconlib.git
@@ -217,3 +217,11 @@ if(KORPM_BUILD_OPT)
   target_include_directories(korpm_opt PRIVATE "${KORPM_SRC}" "${KORPM_LIBSRC}" "${KORPM_NLOPT_INCLUDE_DIR}")
   target_link_libraries(korpm_opt PRIVATE "${KORPM_NLOPT_LIBRARY}")
 endif()
+
+# libpdb reads mmCIF and gzip files through chaconlib's libstructio (gemmi);
+# every libpdb target this build defines links it (chaconlib REFACTOR.md).
+foreach(_t pdb pdb2)
+  if(TARGET ${_t})
+    target_link_libraries(${_t} PUBLIC chacon::structio)
+  endif()
+endforeach()

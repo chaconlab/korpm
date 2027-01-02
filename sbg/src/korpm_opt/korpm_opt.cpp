@@ -1270,6 +1270,13 @@ float getmin(float *a, int n)
 
 /**************************************************/
 
+// The energy sums of a mutation row ended early: stop instead of fitting on stale values.
+static void read_error(int row)
+{
+	fprintf(stderr, "korpm_opt> Error: the energy sums of mutation %d end early in the input file\n", row+1);
+	exit(1);
+}
+
 int main( int argc, char * argv[] )
 {
 	bool debug = false;
@@ -1536,14 +1543,14 @@ int main( int argc, char * argv[] )
 		int check;
 		if (pclase)
 			if(rsa_switch)
-				check  = fscanf(f, "%*s %s %*c %*c %d %d %d %d %d %f %f %*f %*f %*f %*f %*d %d %f", &dumps, &aa1, &aa2, &d.iaaWT[i][0], &d.iaaWT[i][1], &d.iaaWT[i][2], &exp1, &com, &d.Hclass[i], &d.rsa[i]);
+				check  = fscanf(f, "%*s %s %*c %*c %d %d %d %d %d %f %f %*f %*f %*f %*f %*d %d %f", dumps, &aa1, &aa2, &d.iaaWT[i][0], &d.iaaWT[i][1], &d.iaaWT[i][2], &exp1, &com, &d.Hclass[i], &d.rsa[i]);
 			else
-				check  = fscanf(f, "%*s %s %*c %*c %d %d %d %d %d %f %f %*f %*f %*f %*f %*d %d", &dumps, &aa1, &aa2, &d.iaaWT[i][0], &d.iaaWT[i][1], &d.iaaWT[i][2], &exp1, &com, &d.Hclass[i]);
+				check  = fscanf(f, "%*s %s %*c %*c %d %d %d %d %d %f %f %*f %*f %*f %*f %*d %d", dumps, &aa1, &aa2, &d.iaaWT[i][0], &d.iaaWT[i][1], &d.iaaWT[i][2], &exp1, &com, &d.Hclass[i]);
 		else
 			if(rsa_switch)
-				check  = fscanf(f, "%*s %s %*c %*c %d %d %d %d %d %f %f %*f %*f %*f %*f %*d %f", &dumps, &aa1, &aa2, &d.iaaWT[i][0], &d.iaaWT[i][1], &d.iaaWT[i][2], &exp1, &com, &d.rsa[i]);
+				check  = fscanf(f, "%*s %s %*c %*c %d %d %d %d %d %f %f %*f %*f %*f %*f %*d %f", dumps, &aa1, &aa2, &d.iaaWT[i][0], &d.iaaWT[i][1], &d.iaaWT[i][2], &exp1, &com, &d.rsa[i]);
 			else
-				check  = fscanf(f, "%*s %s %*c %*c %d %d %d %d %d %f %f %*f %*f %*f %*f %*d", &dumps, &aa1, &aa2, &d.iaaWT[i][0], &d.iaaWT[i][1], &d.iaaWT[i][2], &exp1, &com);
+				check  = fscanf(f, "%*s %s %*c %*c %d %d %d %d %d %f %f %*f %*f %*f %*f %*d", dumps, &aa1, &aa2, &d.iaaWT[i][0], &d.iaaWT[i][1], &d.iaaWT[i][2], &exp1, &com);
 
 		if( check < 0 )
 			break;
@@ -1587,7 +1594,8 @@ int main( int argc, char * argv[] )
 		// Get wild-type energies sums
 		for(int j=0;j<20;j++)
 		{
-			fscanf(f," %f %f", &exp1,&com); // NOW exp and com are dummies
+			if(fscanf(f," %f %f", &exp1,&com) != 2) // NOW exp and com are dummies
+				read_error(i);
 			d.dexp[i][j*2] = exp1; // dummy
 			d.dexp[i][j*2+1] = com; // dummy
 
@@ -1602,7 +1610,8 @@ int main( int argc, char * argv[] )
 		// Get mutant energies sums
 		for(int j=0;j<20;j++)
 		{
-			fscanf(f," %f %f", &exp1,&com); // NOW exp and com are dummies
+			if(fscanf(f," %f %f", &exp1,&com) != 2) // NOW exp and com are dummies
+				read_error(i);
 			d.dcom[i][j*2] = exp1;
 			d.dcom[i][j*2+1] = com;
 
@@ -1617,7 +1626,8 @@ int main( int argc, char * argv[] )
 		// Get Rama sums
 		for(int j = 0; j < 3; j++)
 		{
-			fscanf(f," %f %f", &d.EramaWT[i][j], &d.EramaMut[i][j] );
+			if(fscanf(f," %f %f", &d.EramaWT[i][j], &d.EramaMut[i][j] ) != 2)
+				read_error(i);
 
 			if(sym_switch) // Enable symmetric mutations matrix
 			{

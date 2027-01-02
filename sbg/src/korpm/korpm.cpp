@@ -60,7 +60,6 @@ int main(int argc, char *argv[])
 	bool custom_weights = false; // Custom weights
 
 	korp *map; // KORP's map structure with all stuff required...
-	float rama_factor = 10.0; // Ramachandran energy factor (typically 10)
 	int rama_model = 3; // Ramachandran energy model
 	int run_mode = -1;
 	bool dump_sums = false; // Dump partial sums into file
@@ -138,7 +137,6 @@ int main(int argc, char *argv[])
 
 		strcpy(mapfile,((temp=ScoreFile.getValue()).c_str()));
 
-		rama_factor = RamaFactor.getValue();
 
 		run_mode = Runmode.getValue();;
 
@@ -321,7 +319,7 @@ int main(int argc, char *argv[])
 	int size = 72; // Number of bins per dimension of the 2D PDF
 	float step = 5; // Angular increment [deg] (may depend on Dunbrack's data set)
 	float *****pdfs; // Dunbrack's PDFs
-	float *****allmaps; // Complete Ramachandran potential (20x20x20 = 8000 72x72 maps)
+	float *****allmaps = NULL; // Complete Ramachandran potential (20x20x20 = 8000 72x72 maps)
 	float dihedrals[15];
 	float ***ramaps = NULL; // Rama maps for Wild-type protein
 	float ***ramaps2 = NULL; // Rama maps for Mutated protein
@@ -362,7 +360,7 @@ int main(int argc, char *argv[])
 
 
 	char myline[1024];
-	int nscan = 0; deltaE=0;
+	deltaE=0;
 	int Hclass; // Homology class index
 	float rsa; // Relative Surface Area
 	bool diferent_pdb;
@@ -387,20 +385,20 @@ int main(int argc, char *argv[])
 		rsa=-1;
 
 		if (!dexp_switch)  // simple input
-			nscan = sscanf(myline,"%s %s ",pdbid, mutstr);
+			sscanf(myline,"%s %s ",pdbid, mutstr);
 		else if (pclase)
 		{
 			if(rsa_switch)
-				nscan = sscanf(myline,"%s %s %f %d %f",pdbid, mutstr, &deltaE, &Hclass, &rsa);
+				sscanf(myline,"%s %s %f %d %f",pdbid, mutstr, &deltaE, &Hclass, &rsa);
 			else
-				nscan = sscanf(myline,"%s %s %f %d",pdbid, mutstr, &deltaE, &Hclass);
+				sscanf(myline,"%s %s %f %d",pdbid, mutstr, &deltaE, &Hclass);
 		}
 		else
 		{
 			if(rsa_switch)
-				nscan = sscanf(myline,"%s %s %f %f",pdbid, mutstr, &deltaE, &rsa);
+				sscanf(myline,"%s %s %f %f",pdbid, mutstr, &deltaE, &rsa);
 			else
-				nscan = sscanf(myline,"%s %s %f",pdbid, mutstr, &deltaE);
+				sscanf(myline,"%s %s %f",pdbid, mutstr, &deltaE);
 		}
 
 
@@ -733,7 +731,7 @@ int main(int argc, char *argv[])
 
 		//
 
-		float delta, Pwt, Pmut, rmse;
+		float delta = 0.0, Pwt = 0.0, Pmut = 0.0, rmse = 0.0; // stay 0 for a run mode without a case
 
 		// left/right 1-letter code aminoacids
 		int ileft = -1;
@@ -846,18 +844,9 @@ int main(int argc, char *argv[])
 				//			case 56:
 
 			}
-
+			// fall through - run mode 56 adds the Ramachandran term
 			case 6: // Ramachandran alone
 			{
-				double *Wrama;
-				double WramaR[21] = {1.888,0.699,0.848,0.848,2.447,0.897,1.025,2.567,1.025,2.567,1.698,1.115,1.400,1.115,1.620,1.115,1.115,2.567,1.400,2.447,-0.239};
-				double WramaK[20] = {1.875,0.718,0.876,0.876,2.440,0.973,1.030,2.512,1.030,2.512,1.643,1.113,1.411,1.113,1.608,1.113,1.113,2.512,1.411,2.440};
-
-				if(run_mode == 56) // RAMA weights with KORP
-					Wrama = WramaK;
-				else // RAMA only weights
-					Wrama = WramaR;
-
 				//  Generating neighbor dependent distributions for current loop
 
 

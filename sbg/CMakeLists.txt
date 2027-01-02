@@ -39,7 +39,7 @@ set(KORPM_SRC "${CMAKE_CURRENT_SOURCE_DIR}/src")
 # per-target flags below, so the objects are the same as when the sources sat
 # in src/. Local checkout instead of the download:
 #   cmake -S . -B build -DFETCHCONTENT_SOURCE_DIR_CHACONLIB=/path/to/chaconlib
-set(KORPM_CHACONLIB_TAG "539136d488f83b783d9142ee6c26ee6bcec636a8" CACHE STRING "chaconlib commit or tag to build against")
+set(KORPM_CHACONLIB_TAG "ef65f4cb42d8996ff93ac88614259bb863d631a6" CACHE STRING "chaconlib commit or tag to build against")
 include(FetchContent)
 FetchContent_Declare(chaconlib
   GIT_REPOSITORY https://github.com/chaconlab/chaconlib.git
@@ -133,7 +133,7 @@ korpm_library(tools
   DIR libtools
   SOURCES Io.cpp Memstuff.cpp Surface.cpp
   OUT_GCC tools_gcc OUT_INTEL tools
-  FLAGS_GCC   -O2 -U_FORTIFY_SOURCE -Wall -fmessage-length=0 -fno-omit-frame-pointer
+  FLAGS_GCC   -O2 -Wall -Wextra -fmessage-length=0 -fno-omit-frame-pointer
   FLAGS_INTEL -O3 -inline-level=2)
 
 korpm_library(pdb2
@@ -144,8 +144,7 @@ korpm_library(pdb2
           atomoperator.cpp container.cpp pdbIter.cpp residue.cpp
   INCLUDE_SRC_ROOT
   OUT_GCC pdb2_gcc OUT_INTEL pdb2
-  FLAGS_GCC   -O2 -U_FORTIFY_SOURCE -g -Wall -fmessage-length=0 -fpermissive
-              -Wno-maybe-uninitialized -Wno-unused-but-set-variable
+  FLAGS_GCC   -O2 -g -Wall -Wextra -fmessage-length=0
   FLAGS_INTEL -g -O3 -inline-level=2)
 
 korpm_library(energy
@@ -153,7 +152,7 @@ korpm_library(energy
   SOURCES icosa.cpp korpe.cpp pd2.cpp rama.cpp tobi.cpp
   INCLUDE_SRC_ROOT
   OUT_GCC energy_gcc OUT_INTEL energy
-  FLAGS_GCC   -O3 -Wall -fmessage-length=0 -fpermissive
+  FLAGS_GCC   -O3 -Wall -Wextra -fmessage-length=0
   FLAGS_INTEL -g -O3 -inline-level=2)
 
 # ---------------------------------------------------------------------------
@@ -164,7 +163,7 @@ korpm_executable(korpm
   SOURCES korpm.cpp
   LIBS energy pdb2 tools
   OUT_GCC korpm_gcc OUT_INTEL korpm
-  FLAGS_GCC   -O3 -U_FORTIFY_SOURCE -g -Wall -fmessage-length=0 -fpermissive
+  FLAGS_GCC   -O3 -g -Wall -Wextra -fmessage-length=0
   FLAGS_INTEL -g -O3 -no-multibyte-chars -fargument-noalias
   LINK_INTEL  -O3 -no-ipo)
 
@@ -175,7 +174,7 @@ if(KORPM_BUILD_TOOLS)
     SOURCES pdb.cpp
     LIBS pdb2 tools
     OUT_GCC pdbtool_gcc OUT_INTEL pdb
-    FLAGS_GCC   -O2 -g -Wall -fmessage-length=0
+    FLAGS_GCC   -O2 -g -Wall -Wextra -fmessage-length=0
     FLAGS_INTEL -O3 -inline-level=2
     LINK_INTEL  -O3)
 
@@ -185,7 +184,7 @@ if(KORPM_BUILD_TOOLS)
     SOURCES rmsd.cpp
     LIBS pdb2 tools
     OUT_GCC rmsd_gcc OUT_INTEL rmsd
-    FLAGS_GCC   -O3 -U_FORTIFY_SOURCE -g -Wall -fmessage-length=0 -fpermissive
+    FLAGS_GCC   -O3 -g -Wall -Wextra -fmessage-length=0
     FLAGS_INTEL -g -O3 -inline-level=2
     LINK_INTEL  -O3)
 endif()

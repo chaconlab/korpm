@@ -42,6 +42,15 @@ endif()
 
 project(KORPM VERSION 1.0 LANGUAGES CXX)
 
+# KORPM_WERROR=ON turns every compiler warning into an error, chaconlib included (it is
+# fetched below, so it gets the flag too). The sources build without a warning under
+# gcc 13 with the flags of this file; off by default so a newer compiler that adds a
+# warning does not break the build. Verification builds should turn it on.
+option(KORPM_WERROR "Treat compiler warnings as errors" OFF)
+if(KORPM_WERROR)
+  add_compile_options(-Werror)
+endif()
+
 # Guard the actual compiler, not just the selection above: KORPM_INTEL=ON with a
 # pre-set -DCMAKE_CXX_COMPILER=<non-Intel> would otherwise configure fine and die
 # later on Intel-only flags (-inline-level=2, -qmkl, ...).
